@@ -1,0 +1,57 @@
+exchange_taxonomy:
+  protocols:
+    ITCH:
+      description: "Binary order-by-order protocol (NASDAQ-derived)"
+      message_types:
+        - ADD_ORDER
+        - MODIFY_ORDER
+        - DELETE_ORDER
+        - TRADE
+        - AUCTION
+      order_tracking: "by order ID"
+      users:
+        - JPX
+        - SGX
+        - NASDAQ
+
+    CME_MDP3:
+      description: "CME Market Data Platform 3 (FIX/FAST protocol)"
+      message_types:
+        - MDEntryType_Bid
+        - MDEntryType_Offer
+        - MDEntryType_Trade
+        - MDEntryType_ImpliedBid
+        - MDEntryType_ImpliedOffer
+      order_tracking: "by order ID"
+      special_features:
+        - implied_orders
+        - mass_quote_messages
+        - iceberg_native_support
+
+  microstructure_properties:
+    order_id_availability:
+      CME: true
+      JPX: false
+      SGX: true
+
+    iceberg_support:
+      CME:
+        native: true
+        detection_method: "duplicate_order_id_at_same_price_on_refill"
+      JPX:
+        native: false
+        detection_method: "heuristic_fill_pattern_analysis"
+      SGX:
+        native: false
+        detection_method: "heuristic_fill_pattern_analysis"
+
+    market_maker_flags:
+      CME:
+        mass_quote: true
+        tag_39: true
+      JPX:
+        mass_quote: false
+        heuristic_only: true
+      SGX:
+        mass_quote: false
+        heuristic_only: true

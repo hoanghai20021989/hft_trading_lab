@@ -1,0 +1,37 @@
+exchanges:
+  CME:
+    protocol: CME_MDP3
+    features:
+      order_ids: true
+      implied_orders: true
+      resting_iceberg: true
+      mass_quote: true
+    iceberg_detection:
+      method: "duplicate_order_id"
+      reliability: "high"
+    market_maker_indicators:
+      mass_quote_flag: true
+      tag_39: true
+
+  JPX:
+    protocol: ITCH
+    features:
+      order_ids: false
+      implied_orders: false
+      resting_iceberg: false
+    iceberg_detection:
+      method: "synthetic_heuristic"
+      reliability: "medium"
+    market_maker_indicators:
+      mass_quote_flag: false
+      heuristic_required: true
+
+  SGX:
+    protocol: ITCH
+    features:
+      order_ids: true
+      implied_orders: true
+      resting_iceberg: false
+    iceberg_detection:
+      method: "synthetic_heuristic"
+      reliability: "medium"

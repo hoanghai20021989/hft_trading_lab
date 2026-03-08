@@ -1,0 +1,56 @@
+regime_taxonomy:
+  volatility_regimes:
+    low_volatility:
+      description: "Realized vol below 25th percentile of rolling 20-day window"
+      characteristics:
+        - tight_spreads
+        - deep_book
+        - low_update_rate
+        - mean_reverting_tendency
+    high_volatility:
+      description: "Realized vol above 75th percentile of rolling 20-day window"
+      characteristics:
+        - wide_spreads
+        - shallow_book
+        - high_update_rate
+        - momentum_tendency
+    normal:
+      description: "Realized vol between 25th and 75th percentile"
+
+  trend_regimes:
+    trending:
+      description: "Price directionally moving > 2 tick_sizes per minute sustained"
+      signal_implications:
+        - momentum_signals_amplified
+        - mean_reversion_signals_suppressed
+    mean_reverting:
+      description: "Price oscillating within a narrow band"
+      signal_implications:
+        - pressure_signals_amplified
+        - momentum_signals_suppressed
+    neutral:
+      description: "No dominant trend"
+
+  liquidity_regimes:
+    deep:
+      description: "Top 5 levels have > 2x median depth"
+      characteristics:
+        - large_iceberg_likelihood
+        - compressed_signal_magnitudes
+    thin:
+      description: "Top 5 levels have < 0.5x median depth"
+      characteristics:
+        - amplified_price_impact
+        - higher_signal_noise
+
+  session_regimes:
+    pre_open:
+      description: "Pre-auction period"
+    auction:
+      description: "Opening/closing auction"
+    continuous:
+      description: "Normal continuous trading"
+    lunch_break:
+      description: "JPX lunch break 11:30-12:30 JST"
+    close:
+      description: "Final 5 minutes before session close"

@@ -1,0 +1,25 @@
+classification:
+  levels:
+    public:
+      description: "Known in literature, safe to share externally"
+      color: green
+      sharing_allowed: true
+    internal:
+      description: "Internal work, covered by standard NDA"
+      color: yellow
+      sharing_allowed: false
+    restricted:
+      description: "Novel IP — no interns, no JIRA, no external discussion"
+      color: red
+      sharing_allowed: false
+
+enforcement:
+  require_classification_tag: true
+  reject_untagged_restricted: true
+  audit_log: true
+  audit_log_path: "logs/classification_audit.log"
+
+vault:
+  encryption_algorithm: "Fernet"
+  key_derivation: "scrypt"
+  key_length: 32

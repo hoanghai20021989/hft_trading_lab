@@ -1,0 +1,46 @@
+instruments:
+  nikkei_225_futures:
+    exchange: JPX
+    symbol: "NK225F"
+    tick_size: 5
+    currency: JPY
+    typical_spread_ticks: 1
+    typical_depth_levels: 10
+    dominant_in_index: true
+    protocol: ITCH
+    correlated_instruments:
+      - { symbol: "TOPIX_F", exchange: "JPX", correlation: 0.95 }
+      - { symbol: "JP400_F", exchange: "JPX", correlation: 0.90 }
+      - { symbol: "1570.T", exchange: "TSE", type: "ETF", correlation: 0.98 }
+      - { symbol: "1357.T", exchange: "TSE", type: "ETF", correlation: 0.95 }
+    regime_characteristics:
+      morning_auction: { volatility: "high", spread: "wide" }
+      lunch_break: { volatility: "low", depth: "thin" }
+      afternoon: { volatility: "medium", spread: "normal" }
+
+  es_futures:
+    exchange: CME
+    symbol: "ES"
+    tick_size: 0.25
+    currency: USD
+    typical_spread_ticks: 1
+    typical_depth_levels: 10
+    dominant_in_index: true
+    protocol: CME_MDP3
+    has_order_ids: true
+    correlated_instruments:
+      - { symbol: "SPY", exchange: "NYSE", type: "ETF" }
+      - { symbol: "NQ", exchange: "CME", type: "futures" }
+
+  sgx_china_a50:
+    exchange: SGX
+    symbol: "CN"
+    tick_size: 2.5
+    currency: USD
+    typical_spread_ticks: 1-2
+    dominant_in_index: false
+    protocol: ITCH
+    correlated_instruments:
+      - { symbol: "2823.HK", exchange: "HKEX", type: "ETF" }
+      - { symbol: "ASHR", exchange: "NYSE", type: "ETF" }
+      - { symbol: "IF", exchange: "CFFEX", type: "futures" }

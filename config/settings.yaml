@@ -1,0 +1,30 @@
+anthropic:
+  deep_model: "claude-opus-4-20250514"
+  fast_model: "claude-sonnet-4-20250514"
+  max_tokens: 8192
+  temperature:
+    decomposition: 0.3
+    literature: 0.3
+    hypothesis: 0.7
+    specification: 0.2
+    simulation: 0.2
+    statistics: 0.2
+    writeup: 0.4
+    adversarial: 0.5
+
+pipeline:
+  human_checkpoints:
+    - after_decomposition
+    - after_hypothesis
+    - after_specification
+    - after_backtest
+  max_agent_iterations: 5
+  classification_enforcement: strict
+
+vault:
+  encryption: true
+  key_derivation: "scrypt"
+  classification_levels:
+    - public
+    - internal
+    - restricted

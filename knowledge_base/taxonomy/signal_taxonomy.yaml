@@ -1,0 +1,117 @@
+signal_taxonomy:
+  intrinsic:
+    orderbook_pressure:
+      raw_imbalance:
+        description: "(bid_qty - ask_qty) / (bid_qty + ask_qty) at BBO"
+        known_since: "~2005, widely published"
+        classification: public
+      weighted_imbalance:
+        description: "Imbalance where each order is weighted by informativeness"
+        dimensions:
+          - order_size_weight
+          - order_age_weight
+          - order_edge_weight
+          - order_worst_edge_weight
+          - market_maker_weight
+        classification: restricted
+      depth_imbalance:
+        description: "Imbalance across multiple price levels"
+        classification: public
+      velocity:
+        description: "Rate of change of additions/deletions at BBO"
+        classification: public
+
+    hidden_liquidity:
+      exchange_iceberg:
+        description: "Native iceberg detection via exchange protocol"
+        methods:
+          - "CME: duplicate order IDs refilling at same price"
+        classification: internal
+      synthetic_iceberg:
+        description: "Inferred iceberg via fill pattern heuristics"
+        classification: restricted
+      unhedged_mm_position:
+        description: "Estimate market maker inventory from observed quoting"
+        classification: restricted
+
+    trade_signals:
+      trade_autocorrelation:
+        description: "Direction and size prediction from recent trade history"
+        classification: public
+      weighted_trade_flow:
+        description: "Trades weighted by informativeness"
+        dimensions:
+          - trade_size
+          - trade_age
+          - trade_edge
+          - trader_count
+        classification: restricted
+      execution_algo_detection:
+        description: "Identify TWAP/VWAP/IS algos from trade patterns"
+        classification: restricted
+
+    market_maker_classification:
+      description: "Identify MM orders via behavioral heuristics"
+      heuristics:
+        - temporal_clustering
+        - qty_duplication_across_levels
+        - modification_frequency
+        - mass_quote_detection
+        - gtc_order_flag
+      classification: restricted
+
+  extrinsic:
+    spread_signals:
+      cash_futures_basis:
+        description: "Spread between futures and underlying cash index"
+        classification: public
+      etf_spread:
+        description: "Spread against correlated ETFs"
+        classification: public
+      cross_market_momentum:
+        description: "Price movement in correlated instruments"
+        classification: public
+
+    event_signals:
+      trade_out_events:
+        description: "30-40% trade-through of resting liquidity"
+        classification: internal
+      correlated_trade_out:
+        description: "Trade-out in correlated instrument triggers hard rule"
+        classification: internal
+
+  regime:
+    volatility:
+      description: "Price volatility in trailing window (5-10 min)"
+      classification: public
+    spread_width:
+      description: "Average bid-ask spread"
+      classification: public
+    depth:
+      description: "Average depth in nearest N levels"
+      classification: public
+    volume:
+      description: "Traded volume in trailing window"
+      classification: public
+    update_rate:
+      description: "Market data messages per second"
+      classification: public
+    range_position:
+      description: "Current price relative to day high/low"
+      classification: internal
+    trend:
+      description: "Price change over 5/30 min windows"
+      classification: public
+
+  meta:
+    hard_rules:
+      description: "Override model output with deterministic signal on extreme events"
+      purpose:
+        - "Short-circuit model latency"
+        - "Decouple model optimization from extreme cases"
+        - "Incorporate data the model doesn't use"
+      classification: internal
+    signal_combination:
+      additive: "totalEdge = intrinsic + extrinsic"
+      regime_conditional: "Threshold / weight adjustment based on regime"
+      classification: restricted

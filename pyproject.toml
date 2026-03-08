@@ -1,0 +1,39 @@
+[project]
+name = "hft-research-lab"
+version = "0.1.0"
+requires-python = ">=3.11"
+
+dependencies = [
+    "anthropic>=0.40.0",
+    "pydantic>=2.0",
+    "pyyaml",
+    "python-dotenv",
+    "rich",
+    "typer",
+    "numpy",
+    "scipy",
+    "pandas",
+    "polars",
+    "numba",
+    "matplotlib",
+    "seaborn",
+    "plotly",
+    "scikit-learn",
+    "statsmodels",
+    "chromadb",
+    "sentence-transformers",
+    "pyarrow",
+    "fastparquet",
+    "h5py",
+    "cryptography",
+    "pytest",
+    "pytest-asyncio",
+    "hypothesis",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.backends.legacy:BuildBackend"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
